@@ -1,26 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>José Luis Aroca Rodríguez — CV</title>
-<style>
-  /* Themeable tokens (#1837): overridable via config/profile.yml `style:`, which
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>José Luis Aroca Rodríguez — CV</title>
+    <style>
+      /* Themeable tokens (#1837): overridable via config/profile.yml `style:`, which
      the PDF pipeline injects as a later :root block. Defaults below reproduce the
      original hardcoded values, so a profile without a `style:` block is unchanged. */
-  :root {
-    --accent-color: hsl(187 74% 32%);
-    --secondary-color: hsl(270, 70%, 45%);
-    --font-family: "Liberation Sans", 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif;
-    --font-size: 11px;
-    /* Matches generate-pdf.mjs's PDF_PAGE_MARGIN — the actual PDF page margin
+      :root {
+        --accent-color: hsl(187 74% 32%);
+        --secondary-color: hsl(270, 70%, 45%);
+        --font-family:
+          "Liberation Sans", "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+        --font-size: 11px;
+        /* Matches generate-pdf.mjs's PDF_PAGE_MARGIN — the actual PDF page margin
        comes from the later @page rule injectPrintPageCss appends (which reads
        this same variable), so this default must match it exactly. */
-    --page-margin: 0.6in;
-  }
-  @page { margin: var(--page-margin); }
+        --page-margin: 0.6in;
+      }
+      @page {
+        margin: var(--page-margin);
+      }
 
-  /* ATS-safe typography (#font-extraction fix):
+      /* ATS-safe typography (#font-extraction fix):
      The bundled variable woff2 fonts (Space Grotesk / DM Sans) render with
      glyph advances that make PDF text extractors inject spurious spaces inside
      words (e.g. "SUM M ARY", "Germ any") — which corrupts ATS keyword parsing.
@@ -29,579 +32,607 @@
      The lang="ja" rules reuse this Latin base stack (with a CJK fallback added);
      the lang="ar" rules below intentionally define their own Arabic stack. */
 
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    /* Disable fi/fl/ffi ligatures. Headless Chromium substitutes these letter
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        /* Disable fi/fl/ffi ligatures. Headless Chromium substitutes these letter
        pairs with the Unicode glyphs U+FB01/FB02/FB03 at PDF layout time, and PDF
        text extractors (what ATS systems read) decode them back to those
        codepoints, so "verification" becomes "veriﬁcation" and a literal keyword
        search misses it. Setting this on every element covers headings and
        competency tags too. Required ligatures (rlig) stay on, so Arabic shaping
        is unaffected. */
-    font-variant-ligatures: none;
-    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
-  }
+        font-variant-ligatures: none;
+        font-feature-settings:
+          "liga" 0,
+          "clig" 0,
+          "dlig" 0;
+      }
 
-  html {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
 
-  body {
-    font-family: var(--font-family);
-    font-size: var(--font-size);
-    line-height: 1.5;
-    color: #1a1a2e;
-    background: #ffffff;
-    padding: 0;
-    margin: 0;
-    /* Disable ligatures here as well; see the * rule above. */
-    font-variant-ligatures: none;
-    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
-  }
+      body {
+        font-family: var(--font-family);
+        font-size: var(--font-size);
+        line-height: 1.5;
+        color: #1a1a2e;
+        background: #ffffff;
+        padding: 0;
+        margin: 0;
+        /* Disable ligatures here as well; see the * rule above. */
+        font-variant-ligatures: none;
+        font-feature-settings:
+          "liga" 0,
+          "clig" 0,
+          "dlig" 0;
+      }
 
-  .page {
-    width: 100%;
-    max-width: 210mm;
-    margin: 0 auto;
-    padding: 2px 0;
-  }
+      .page {
+        width: 100%;
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 2px 0;
+      }
 
-  /* === HEADER === */
-  .header {
-    margin-bottom: 20px;
-  }
+      /* === HEADER === */
+      .header {
+        margin-bottom: 20px;
+      }
 
-  .header h1 {
-    font-family: var(--font-family);
-    font-size: 28px;
-    font-weight: 700;
-    color: #1a1a2e;
-    letter-spacing: -0.02em;
-    margin-bottom: 6px;
-    line-height: 1.1;
-  }
+      .header h1 {
+        font-family: var(--font-family);
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a1a2e;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+        line-height: 1.1;
+      }
 
-  .header-gradient {
-    height: 2px;
-    background: linear-gradient(to right, var(--accent-color), var(--secondary-color));
-    border-radius: 1px;
-    margin-bottom: 10px;
-  }
+      .header-gradient {
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          var(--accent-color),
+          var(--secondary-color)
+        );
+        border-radius: 1px;
+        margin-bottom: 10px;
+      }
 
-  .contact-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    font-family: var(--font-family);
-    font-size: 10.5px;
-    line-height: 1.4;
-    color: #555;
-  }
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-family: var(--font-family);
+        font-size: 10.5px;
+        line-height: 1.4;
+        color: #555;
+      }
 
-  .contact-row a {
-    color: #555;
-    text-decoration: none;
-  }
+      .contact-row a {
+        color: #555;
+        text-decoration: none;
+      }
 
-  .contact-row .separator {
-    color: #ccc;
-  }
+      .contact-row .separator {
+        color: #ccc;
+      }
 
-  /* === OPTIONAL PROFILE PHOTO (opt-in, DACH/European markets — #264) ===
+      /* === OPTIONAL PROFILE PHOTO (opt-in, DACH/European markets — #264) ===
      Off by default: with no candidate.photo the  slot is empty, no
      <img> is emitted, and the layout is byte-identical to a photoless CV.
      When opted in (candidate.photo in config/profile.yml) the photo floats into
      the top corner and the header/summary text wraps beside it. Photos are
      penalized by US/UK/many-market ATS, so this is never on by default. */
-  .cv-photo {
-    float: right;
-    width: 80px;
-    height: 100px;
-    object-fit: cover;
-    margin: 0 0 8px 14px;
-    border-radius: 3px;
-    border: 1px solid #e2e2e2;
-  }
+      .cv-photo {
+        float: right;
+        width: 80px;
+        height: 100px;
+        object-fit: cover;
+        margin: 0 0 8px 14px;
+        border-radius: 3px;
+        border: 1px solid #e2e2e2;
+      }
 
-  .cv-photo--rounded { border-radius: 8px; }
-  .cv-photo--circle { border-radius: 50%; aspect-ratio: 1; height: 80px; }
-  .cv-photo--square { border-radius: 0; aspect-ratio: 1; height: 80px; }
+      .cv-photo--rounded {
+        border-radius: 8px;
+      }
+      .cv-photo--circle {
+        border-radius: 50%;
+        aspect-ratio: 1;
+        height: 80px;
+      }
+      .cv-photo--square {
+        border-radius: 0;
+        aspect-ratio: 1;
+        height: 80px;
+      }
 
-  /* === SECTIONS === */
-  .section {
-    margin-bottom: 18px;
-  }
+      /* === SECTIONS === */
+      .section {
+        margin-bottom: 18px;
+      }
 
-  .section-title {
-    font-family: var(--font-family);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent-color);
-    border-bottom: 1.5px solid #e2e2e2;
-    padding-bottom: 4px;
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
+      .section-title {
+        font-family: var(--font-family);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent-color);
+        border-bottom: 1.5px solid #e2e2e2;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
+        line-height: 1.2;
+      }
 
-  /* === PROFESSIONAL SUMMARY === */
-  .summary-text {
-    font-size: var(--font-size);
-    line-height: 1.7;
-    color: #2f2f2f;
-  }
+      /* === PROFESSIONAL SUMMARY === */
+      .summary-text {
+        font-size: var(--font-size);
+        line-height: 1.7;
+        color: #2f2f2f;
+      }
 
-  .summary-text strong {
-    font-weight: 700;
-    color: #1a1a1a;
-  }
+      .summary-text strong {
+        font-weight: 700;
+        color: #1a1a1a;
+      }
 
-  /* Links must never break across lines */
-  a {
-    white-space: nowrap;
-  }
+      /* Links must never break across lines */
+      a {
+        white-space: nowrap;
+      }
 
-  /* === CORE COMPETENCIES === */
-  .competencies-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+      /* === CORE COMPETENCIES === */
+      .competencies-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
 
-  .competency-tag {
-    font-family: var(--font-family);
-    font-size: 10px;
-    font-weight: 500;
-    color: hsl(187, 74%, 28%);
-    background: hsl(187, 40%, 95%);
-    padding: 4px 10px;
-    border-radius: 3px;
-    border: 1px solid hsl(187, 40%, 88%);
-  }
+      .competency-tag {
+        font-family: var(--font-family);
+        font-size: 10px;
+        font-weight: 500;
+        color: hsl(187, 74%, 28%);
+        background: hsl(187, 40%, 95%);
+        padding: 4px 10px;
+        border-radius: 3px;
+        border: 1px solid hsl(187, 40%, 88%);
+      }
 
-  /* === WORK EXPERIENCE === */
-  .job {
-    margin-bottom: 14px;
-  }
+      /* === WORK EXPERIENCE === */
+      .job {
+        margin-bottom: 14px;
+      }
 
-  .job-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 4px;
-  }
+      .job-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
 
-  .job-company {
-    font-family: var(--font-family);
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--secondary-color);
-  }
+      .job-company {
+        font-family: var(--font-family);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--secondary-color);
+      }
 
-  .job-period {
-    font-size: 10.5px;
-    color: #777;
-    white-space: nowrap;
-  }
+      .job-period {
+        font-size: 10.5px;
+        color: #777;
+        white-space: nowrap;
+      }
 
-  .job-role {
-    font-size: var(--font-size);
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 6px;
-  }
+      .job-role {
+        font-size: var(--font-size);
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 6px;
+      }
 
-  .job-location {
-    font-size: 10px;
-    color: #888;
-  }
+      .job-location {
+        font-size: 10px;
+        color: #888;
+      }
 
-  .job ul {
-    padding-left: 18px;
-    margin-top: 6px;
-  }
+      .job ul {
+        padding-left: 18px;
+        margin-top: 6px;
+      }
 
-  .job li {
-    font-size: 10.5px;
-    line-height: 1.6;
-    color: #333;
-    margin-bottom: 4px;
-  }
+      .job li {
+        font-size: 10.5px;
+        line-height: 1.6;
+        color: #333;
+        margin-bottom: 4px;
+      }
 
-  .job li strong {
-    font-weight: 600;
-  }
+      .job li strong {
+        font-weight: 600;
+      }
 
-  /* === PROJECTS === */
-  .project {
-    margin-bottom: 12px;
-  }
+      /* === PROJECTS === */
+      .project {
+        margin-bottom: 12px;
+      }
 
-  .project-title {
-    font-family: var(--font-family);
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--secondary-color);
-  }
+      .project-title {
+        font-family: var(--font-family);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--secondary-color);
+      }
 
-  .project-title a {
-    color: inherit;
-    text-decoration: none;
-  }
+      .project-title a {
+        color: inherit;
+        text-decoration: none;
+      }
 
-  .project-title a:hover {
-    text-decoration: underline;
-  }
+      .project-title a:hover {
+        text-decoration: underline;
+      }
 
-  .project-badge {
-    font-size: 9px;
-    font-weight: 500;
-    color: var(--accent-color);
-    background: hsl(187, 40%, 95%);
-    padding: 1px 6px;
-    border-radius: 2px;
-    margin-left: 6px;
-  }
+      .project-badge {
+        font-size: 9px;
+        font-weight: 500;
+        color: var(--accent-color);
+        background: hsl(187, 40%, 95%);
+        padding: 1px 6px;
+        border-radius: 2px;
+        margin-left: 6px;
+      }
 
-  .project-desc {
-    font-size: 10.5px;
-    color: #444;
-    margin-top: 3px;
-    line-height: 1.55;
-  }
+      .project-desc {
+        font-size: 10.5px;
+        color: #444;
+        margin-top: 3px;
+        line-height: 1.55;
+      }
 
-  .project-tech {
-    font-size: 9.5px;
-    color: #888;
-    margin-top: 3px;
-  }
+      .project-tech {
+        font-size: 9.5px;
+        color: #888;
+        margin-top: 3px;
+      }
 
-  /* === EDUCATION === */
-  .edu-item {
-    margin-bottom: 8px;
-  }
+      /* === EDUCATION === */
+      .edu-item {
+        margin-bottom: 8px;
+      }
 
-  .edu-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-  }
+      .edu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
 
-  .edu-title {
-    font-weight: 600;
-    font-size: var(--font-size);
-    color: #333;
-  }
+      .edu-title {
+        font-weight: 600;
+        font-size: var(--font-size);
+        color: #333;
+      }
 
-  .edu-org {
-    color: var(--secondary-color);
-    font-weight: 500;
-  }
+      .edu-org {
+        color: var(--secondary-color);
+        font-weight: 500;
+      }
 
-  .edu-year {
-    font-size: 10px;
-    color: #777;
-    white-space: nowrap;
-  }
+      .edu-year {
+        font-size: 10px;
+        color: #777;
+        white-space: nowrap;
+      }
 
-  .edu-location {
-    font-size: 10px;
-    color: #888;
-  }
+      .edu-location {
+        font-size: 10px;
+        color: #888;
+      }
 
-  .edu-desc {
-    font-size: 10px;
-    color: #666;
-    margin-top: 2px;
-    line-height: 1.5;
-  }
+      .edu-desc {
+        font-size: 10px;
+        color: #666;
+        margin-top: 2px;
+        line-height: 1.5;
+      }
 
-  /* === CERTIFICATIONS === */
-  .cert-table {
-    display: table;
-    width: 100%;
-  }
+      /* === CERTIFICATIONS === */
+      .cert-table {
+        display: table;
+        width: 100%;
+      }
 
-  .cert-item {
-    display: table-row;
-  }
+      .cert-item {
+        display: table-row;
+      }
 
-  .cert-item > * {
-    display: table-cell;
-    vertical-align: baseline;
-    padding-bottom: 6px;
-  }
+      .cert-item > * {
+        display: table-cell;
+        vertical-align: baseline;
+        padding-bottom: 6px;
+      }
 
-  .cert-title {
-    font-size: 10.5px;
-    font-weight: 500;
-    color: #333;
-  }
+      .cert-title {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: #333;
+      }
 
-  .cert-org {
-    color: var(--secondary-color);
-    white-space: nowrap;
-  }
+      .cert-org {
+        color: var(--secondary-color);
+        white-space: nowrap;
+      }
 
-  .cert-year {
-    font-size: 10px;
-    color: #777;
-    white-space: nowrap;
-    text-align: right;
-    width: 44px;
-  }
+      .cert-year {
+        font-size: 10px;
+        color: #777;
+        white-space: nowrap;
+        text-align: right;
+        width: 44px;
+      }
 
-  /* === AWARDS === */
-  /* Same table model as certifications (title / issuer / year on one baseline),
+      /* === AWARDS === */
+      /* Same table model as certifications (title / issuer / year on one baseline),
      under its own class names so a template pack can restyle awards without
      dragging certifications along. */
-  .award-table {
-    display: table;
-    width: 100%;
-  }
+      .award-table {
+        display: table;
+        width: 100%;
+      }
 
-  .award-item {
-    display: table-row;
-  }
+      .award-item {
+        display: table-row;
+      }
 
-  .award-item > * {
-    display: table-cell;
-    vertical-align: baseline;
-    padding-bottom: 6px;
-  }
+      .award-item > * {
+        display: table-cell;
+        vertical-align: baseline;
+        padding-bottom: 6px;
+      }
 
-  .award-title {
-    font-size: 10.5px;
-    font-weight: 500;
-    color: #333;
-  }
+      .award-title {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: #333;
+      }
 
-  .award-org {
-    color: var(--secondary-color);
-    white-space: nowrap;
-  }
+      .award-org {
+        color: var(--secondary-color);
+        white-space: nowrap;
+      }
 
-  .award-year {
-    font-size: 10px;
-    color: #777;
-    white-space: nowrap;
-    text-align: right;
-    width: 44px;
-  }
+      .award-year {
+        font-size: 10px;
+        color: #777;
+        white-space: nowrap;
+        text-align: right;
+        width: 44px;
+      }
 
-  /* === INTERESTS === */
-  .interests-line {
-    font-size: 10.5px;
-    color: #444;
-  }
+      /* === INTERESTS === */
+      .interests-line {
+        font-size: 10.5px;
+        color: #444;
+      }
 
-  /* === SKILLS === */
-  .skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-  }
+      /* === SKILLS === */
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+      }
 
-  .skill-item {
-    font-size: 10.5px;
-    color: #444;
-  }
+      .skill-item {
+        font-size: 10.5px;
+        color: #444;
+      }
 
-  .skill-category {
-    font-weight: 600;
-    color: #333;
-    font-size: 10.5px;
-  }
+      .skill-category {
+        font-weight: 600;
+        color: #333;
+        font-size: 10.5px;
+      }
 
-  /* === PRINT === */
-  @media print {
-    body {
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+      /* === PRINT === */
+      @media print {
+        body {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
 
-    /* Keep a small right gutter for the print box. Right-aligned content
+        /* Keep a small right gutter for the print box. Right-aligned content
        (job periods, education years) right-aligns to the content-box edge,
        and the rightmost glyph's side bearing can spill ~1px past it and get
        clipped by Chromium's print clip. A plain `.page` padding is reset to 0
        here for print, which is why padding set outside @media print has no
        effect; restoring a right gutter inside the print rule fixes it without
        re-centering the page or hard-coding a per-format max-width. See #1341. */
-    .page {
-      padding: 0 0.18in 0 0;
-    }
-  }
+        .page {
+          padding: 0 0.18in 0 0;
+        }
+      }
 
-  /* === PAGE BREAK CONTROL === */
-  /* Only avoid breaking small atomic units (a cert row, an education line, the
+      /* === PAGE BREAK CONTROL === */
+      /* Only avoid breaking small atomic units (a cert row, an education line, the
      header, a single competency or skill).  Sections and multi-bullet roles are
      allowed to flow across a page boundary so content packs tight instead of
      jumping wholesale and leaving large bottom gaps. */
-  .header,
-  .edu-item,
-  .cert-item,
-  .competency-tag,
-  .skill-item {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+      .header,
+      .edu-item,
+      .cert-item,
+      .competency-tag,
+      .skill-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
 
-  /* Keep a heading attached to the content that follows it, so headings are not
+      /* Keep a heading attached to the content that follows it, so headings are not
      orphaned at the bottom of a page. */
-  .section-title,
-  .job-company,
-  .job-role,
-  .job-location,
-  .edu-location,
-  .project-title {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
+      .section-title,
+      .job-company,
+      .job-role,
+      .job-location,
+      .edu-location,
+      .project-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
 
-  /* Keep a project's tech line attached to the description above it.  A project
+      /* Keep a project's tech line attached to the description above it.  A project
      may still split across pages, but not at the one opportunity that strands a
      bare "Python | github.com/..." line at the top of the next page with no
      title or description to identify it. */
-  .project-tech {
-    break-before: avoid;
-    page-break-before: avoid;
-  }
+      .project-tech {
+        break-before: avoid;
+        page-break-before: avoid;
+      }
 
-  /* === RTL (Arabic) Support === */
-  html[lang="ar"] body {
-    direction: rtl;
-    text-align: right;
-    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  }
+      /* === RTL (Arabic) Support === */
+      html[lang="ar"] body {
+        direction: rtl;
+        text-align: right;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      }
 
-  html[lang="ar"] .header h1,
-  html[lang="ar"] .section-title,
-  html[lang="ar"] .job-company,
-  html[lang="ar"] .project-title,
-  html[lang="ar"] .competency-tag,
-  html[lang="ar"] .skill-category {
-    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  }
+      html[lang="ar"] .header h1,
+      html[lang="ar"] .section-title,
+      html[lang="ar"] .job-company,
+      html[lang="ar"] .project-title,
+      html[lang="ar"] .competency-tag,
+      html[lang="ar"] .skill-category {
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      }
 
-  html[lang="ar"] .header-gradient {
-    background: linear-gradient(to left, var(--accent-color), var(--secondary-color));
-  }
+      html[lang="ar"] .header-gradient {
+        background: linear-gradient(
+          to left,
+          var(--accent-color),
+          var(--secondary-color)
+        );
+      }
 
-  html[lang="ar"] .job ul {
-    padding-right: 18px;
-    padding-left: 0;
-  }
+      html[lang="ar"] .job ul {
+        padding-right: 18px;
+        padding-left: 0;
+      }
 
-  html[lang="ar"] .project-badge {
-    margin-right: 6px;
-    margin-left: 0;
-  }
+      html[lang="ar"] .project-badge {
+        margin-right: 6px;
+        margin-left: 0;
+      }
 
-  html[lang="ar"] .cert-year {
-    text-align: left;
-  }
+      html[lang="ar"] .cert-year {
+        text-align: left;
+      }
 
-  html[lang="ar"] .cert-table {
-    direction: rtl;
-  }
+      html[lang="ar"] .cert-table {
+        direction: rtl;
+      }
 
-  html[lang="ar"] .cv-photo {
-    float: left;
-    margin: 0 14px 8px 0;
-  }
+      html[lang="ar"] .cv-photo {
+        float: left;
+        margin: 0 14px 8px 0;
+      }
 
-  /* === CJK (Japanese) font fallback === */
-  /* The bundled webfonts are Latin-only (see #951). Without a CJK fallback,
+      /* === CJK (Japanese) font fallback === */
+      /* The bundled webfonts are Latin-only (see #951). Without a CJK fallback,
      Japanese text renders as tofu (□) in headless Chromium on any system
      without a CJK system font (Linux/CI, minimal containers). The Latin brand
      fonts are kept first so ASCII still uses Space Grotesk / DM Sans, then the
      browser's per-glyph fallback picks the first installed CJK face for kana
      and kanji. Mirrors the lang="ar" precedent above. */
-  html[lang="ja"] body {
-    font-family: var(--font-family), 'Hiragino Sans',
-      'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'YuGothic', 'Noto Sans CJK JP',
-      'Noto Sans JP', Meiryo, 'MS PGothic', sans-serif;
-  }
+      html[lang="ja"] body {
+        font-family:
+          var(--font-family), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+          "Yu Gothic", "YuGothic", "Noto Sans CJK JP", "Noto Sans JP", Meiryo,
+          "MS PGothic", sans-serif;
+      }
 
-  html[lang="ja"] .header h1,
-  html[lang="ja"] .section-title,
-  html[lang="ja"] .job-company,
-  html[lang="ja"] .project-title,
-  html[lang="ja"] .competency-tag,
-  html[lang="ja"] .skill-category {
-   font-family: var(--font-family), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
-      'Yu Gothic', 'YuGothic', 'Noto Sans CJK JP', 'Noto Sans JP',
-      Meiryo, 'MS PGothic', sans-serif;
-  }
+      html[lang="ja"] .header h1,
+      html[lang="ja"] .section-title,
+      html[lang="ja"] .job-company,
+      html[lang="ja"] .project-title,
+      html[lang="ja"] .competency-tag,
+      html[lang="ja"] .skill-category {
+        font-family:
+          var(--font-family), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+          "Yu Gothic", "YuGothic", "Noto Sans CJK JP", "Noto Sans JP", Meiryo,
+          "MS PGothic", sans-serif;
+      }
 
-  /* === Simplified Chinese typography ===
+      /* === Simplified Chinese typography ===
      Keep Latin-capable system fonts first for stable ATS extraction, then use
      platform-native and open-source Simplified Chinese faces for Han glyphs.
      Explicit line-breaking prevents mixed Chinese/English tokens and Chinese
      punctuation from producing clipped or awkward PDF lines. */
-  html[lang="zh-CN"] body,
-  html[lang="zh"] body {
-    font-family: var(--font-family), 'PingFang SC',
-      'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
-      'Noto Sans SC', 'Source Han Sans SC', sans-serif;
-    line-break: strict;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
+      html[lang="zh-CN"] body,
+      html[lang="zh"] body {
+        font-family:
+          var(--font-family), "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC",
+          "Source Han Sans SC", sans-serif;
+        line-break: strict;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
 
-  html[lang="zh-CN"] .header h1,
-  html[lang="zh-CN"] .section-title,
-  html[lang="zh-CN"] .job-company,
-  html[lang="zh-CN"] .project-title,
-  html[lang="zh-CN"] .contact-row,
-  html[lang="zh-CN"] .competency-tag,
-  html[lang="zh-CN"] .skill-category,
-  html[lang="zh"] .header h1,
-  html[lang="zh"] .section-title,
-  html[lang="zh"] .job-company,
-  html[lang="zh"] .project-title,
-  html[lang="zh"] .contact-row,
-  html[lang="zh"] .competency-tag,
-  html[lang="zh"] .skill-category {
-    font-family: var(--font-family), 'PingFang SC',
-      'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
-      'Noto Sans SC', 'Source Han Sans SC', sans-serif;
-  }
+      html[lang="zh-CN"] .header h1,
+      html[lang="zh-CN"] .section-title,
+      html[lang="zh-CN"] .job-company,
+      html[lang="zh-CN"] .project-title,
+      html[lang="zh-CN"] .contact-row,
+      html[lang="zh-CN"] .competency-tag,
+      html[lang="zh-CN"] .skill-category,
+      html[lang="zh"] .header h1,
+      html[lang="zh"] .section-title,
+      html[lang="zh"] .job-company,
+      html[lang="zh"] .project-title,
+      html[lang="zh"] .contact-row,
+      html[lang="zh"] .competency-tag,
+      html[lang="zh"] .skill-category {
+        font-family:
+          var(--font-family), "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC",
+          "Source Han Sans SC", sans-serif;
+      }
 
-  /* === Korean typography ===
+      /* === Korean typography ===
      modes/ko/ ships as a supported locale, but no rule matched html[lang="ko"],
      so a Korean CV fell back to the Latin-only stack and Hangul rendered via
      whatever the PDF engine happened to substitute. Same shape as the ja and
      zh blocks above: Latin-capable faces first for stable ATS extraction, then
      platform-native and open-source Korean faces for Hangul glyphs. */
-  html[lang="ko"] body {
-    font-family: var(--font-family), 'Apple SD Gothic Neo',
-      'Malgun Gothic', 'Noto Sans CJK KR',
-      'Noto Sans KR', 'Nanum Gothic', sans-serif;
-    line-break: strict;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
+      html[lang="ko"] body {
+        font-family:
+          var(--font-family), "Apple SD Gothic Neo", "Malgun Gothic",
+          "Noto Sans CJK KR", "Noto Sans KR", "Nanum Gothic", sans-serif;
+        line-break: strict;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
 
-  html[lang="ko"] .header h1,
-  html[lang="ko"] .section-title,
-  html[lang="ko"] .job-company,
-  html[lang="ko"] .project-title,
-  html[lang="ko"] .contact-row,
-  html[lang="ko"] .competency-tag,
-  html[lang="ko"] .skill-category {
-    font-family: var(--font-family), 'Apple SD Gothic Neo',
-      'Malgun Gothic', 'Noto Sans CJK KR',
-      'Noto Sans KR', 'Nanum Gothic', sans-serif;
-  }
+      html[lang="ko"] .header h1,
+      html[lang="ko"] .section-title,
+      html[lang="ko"] .job-company,
+      html[lang="ko"] .project-title,
+      html[lang="ko"] .contact-row,
+      html[lang="ko"] .competency-tag,
+      html[lang="ko"] .skill-category {
+        font-family:
+          var(--font-family), "Apple SD Gothic Neo", "Malgun Gothic",
+          "Noto Sans CJK KR", "Noto Sans KR", "Nanum Gothic", sans-serif;
+      }
 
-  /* === Traditional Chinese typography ===
+      /* === Traditional Chinese typography ===
      modes/zh-TW/ ships as a supported locale. html[lang="zh"] does not match
      lang="zh-TW", so it needs its own rule — and it must use TC faces, not the
      Simplified stack above, which substitutes the wrong glyph forms.
@@ -611,267 +642,371 @@
      templates/ats/cv-template.ats.html. (The ja/zh-CN/ko blocks above still use
      the older `var(--font-family, …)` form and have the same dead-slot bug —
      out of scope here, tracked separately.) */
-  html[lang="zh-TW"] body {
-    font-family: var(--font-family), 'PingFang TC',
-      'Microsoft JhengHei', 'Noto Sans CJK TC',
-      'Noto Sans TC', 'Source Han Sans TC', sans-serif;
-    line-break: strict;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
+      html[lang="zh-TW"] body {
+        font-family:
+          var(--font-family), "PingFang TC", "Microsoft JhengHei",
+          "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", sans-serif;
+        line-break: strict;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
 
-  html[lang="zh-TW"] .header h1,
-  html[lang="zh-TW"] .section-title,
-  html[lang="zh-TW"] .job-company,
-  html[lang="zh-TW"] .project-title,
-  html[lang="zh-TW"] .contact-row,
-  html[lang="zh-TW"] .competency-tag,
-  html[lang="zh-TW"] .skill-category {
-    font-family: var(--font-family), 'PingFang TC',
-      'Microsoft JhengHei', 'Noto Sans CJK TC',
-      'Noto Sans TC', 'Source Han Sans TC', sans-serif;
-  }
+      html[lang="zh-TW"] .header h1,
+      html[lang="zh-TW"] .section-title,
+      html[lang="zh-TW"] .job-company,
+      html[lang="zh-TW"] .project-title,
+      html[lang="zh-TW"] .contact-row,
+      html[lang="zh-TW"] .competency-tag,
+      html[lang="zh-TW"] .skill-category {
+        font-family:
+          var(--font-family), "PingFang TC", "Microsoft JhengHei",
+          "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", sans-serif;
+      }
 
-  html[lang="zh-CN"] .summary-text,
-  html[lang="zh"] .summary-text,
-  html[lang="zh-CN"] .job li,
-  html[lang="zh"] .job li {
-    line-height: 1.7;
-  }
+      html[lang="zh-CN"] .summary-text,
+      html[lang="zh"] .summary-text,
+      html[lang="zh-CN"] .job li,
+      html[lang="zh"] .job li {
+        line-height: 1.7;
+      }
 
-  html[lang="zh-CN"] .section-title,
-  html[lang="zh"] .section-title {
-    letter-spacing: 0.03em;
-  }
-</style>
-</head>
-<body>
-<div class="page">
+      html[lang="zh-CN"] .section-title,
+      html[lang="zh"] .section-title {
+        letter-spacing: 0.03em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- HEADER -->
+      <div class="header">
+        <h1>José Luis Aroca Rodríguez</h1>
+        <div class="header-gradient"></div>
+        <div class="contact-row">
+          <a href="tel:+57(300)6178260">+57 (300) 617 8260</a>
+          <span class="separator">|</span>
+          <a href="mailto:joserodriguez.works@gmail.com"
+            >joserodriguez.works@gmail.com</a
+          >
+          <span class="separator">|</span>
+          <a href="https://www.linkedin.com/in/joseluisaroca/"
+            >linkedin.com/in/joseluisaroca</a
+          >
+          <span class="separator">|</span>
+          <a href="https://github.com/joseluisaroca"
+            >github.com/joseluisaroca</a
+          >
+          <span class="separator">|</span>
+          <a href="https://joseluisaroca.github.io/">joseluisaroca.github.io</a>
+          <span class="separator">|</span>
+          <span>Bogotá, Colombia</span>
+        </div>
+      </div>
 
-  
-  <!-- HEADER -->
-  <div class="header">
-    <h1>José Luis Aroca Rodríguez</h1>
-    <div class="header-gradient"></div>
-    <div class="contact-row">
-      <a href="tel:+57(300)6178260">+57 (300) 617 8260</a>
-      <span class="separator">|</span>
-      <a href="mailto:joserodriguez.works@gmail.com">joserodriguez.works@gmail.com</a>
-      <span class="separator">|</span>
-      <a href="https://www.linkedin.com/in/joseluisaroca/">linkedin.com/in/joseluisaroca</a>
-      <span class="separator">|</span>
-      <a href="https://github.com/joseluisaroca">github.com/joseluisaroca</a>
-      <span class="separator">|</span>
-      <a href="https://joseluisaroca.github.io/">joseluisaroca.github.io</a>
-      <span class="separator">|</span>
-      <span>Bogotá, Colombia</span>
+      <!-- PROFESSIONAL SUMMARY -->
+      <div class="section">
+        <div class="section-title">Perfil profesional</div>
+        <div class="summary-text">
+          Desarrollador Fullstack con más de 10 años construyendo APIs
+          escalables y aplicaciones web de alto rendimiento. Especialista en
+          **NestJS**, **Express.js** y **React (Next.js)**, con logros en
+          integración de sistemas legados (AS400), cobertura de pruebas superior
+          al 80% y liderazgo técnico como Subdirector de Desarrollo. Experiencia
+          en equipos remotos cross-border y stack moderno con Docker, CI/CD,
+          TypeScript y Tailwind CSS.
+        </div>
+      </div>
+
+      <!-- CORE COMPETENCIES -->
+      <div class="section">
+        <div class="section-title">Competencias clave</div>
+        <div class="competencies-grid">
+          <span class="competency-tag"
+            >NestJS / Express.js API Architecture</span
+          >
+          <span class="competency-tag">TypeScript End-to-End</span>
+          <span class="competency-tag">Next.js SSR/ISR</span>
+          <span class="competency-tag">Legacy Integration (AS400, .NET)</span>
+          <span class="competency-tag">PostgreSQL / MySQL / Firebase</span>
+          <span class="competency-tag">Docker + CI/CD</span>
+          <span class="competency-tag">Tailwind CSS + Design Systems</span>
+          <span class="competency-tag">Scrum / Kanban Leadership</span>
+        </div>
+      </div>
+
+      <!-- WORK EXPERIENCE -->
+      <div class="section">
+        <div class="section-title">Experiencia laboral</div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">Factor IT</span>
+            <span class="job-period">Junio 2026 - Actualidad</span>
+          </div>
+          <div class="job-role">Programador Full Stack</div>
+          <div class="job-location">Bogotá, Colombia</div>
+          <ul>
+            <li>
+              Desarrollo y evolución de una plataforma corporativa con **React**
+              y **Next.js**, incorporando módulos que mejoran la funcionalidad y
+              la experiencia de usuario.
+            </li>
+            <li>
+              Desarrollo de APIs REST con **Node.js** y **NestJS** para integrar
+              servicios, bases de datos **AS400** y APIs externas.
+            </li>
+            <li>
+              Contribución a la centralización de información crítica
+              manteniendo estándares de rendimiento, escalabilidad y seguridad.
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">Soho (Chile, Remoto)</span>
+            <span class="job-period">Enero 2025 - Junio 2026</span>
+          </div>
+          <div class="job-role">Fullstack Developer Semi Senior</div>
+          <div class="job-location">Chile - Remoto</div>
+          <ul>
+            <li>
+              Desarrollo de portales corporativos de alto tráfico con
+              **Next.js**, optimizando el rendimiento mediante **SSR/ISR** y
+              arquitectura de módulos reutilizables.
+            </li>
+            <li>
+              Diseño y construcción de APIs con **NestJS** para orquestación de
+              servicios, con integración exitosa a sistemas legados **AS400**,
+              proveedores externos y **PostgreSQL**.
+            </li>
+            <li>
+              Cobertura de pruebas unitarias e integración con **Jest superior
+              al 80%**, reduciendo incidencias en producción.
+            </li>
+            <li>
+              Colaboración con diseño (Figma, **Storybook**) y maquetación
+              responsiva con **Tailwind CSS**; estándares de seguridad y
+              escalabilidad en Node.js.
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">CPR Servicios y Consultoría</span>
+            <span class="job-period">Abril 2023 - Enero 2025</span>
+          </div>
+          <div class="job-role">Subdirector de Desarrollo</div>
+
+          <ul>
+            <li>
+              Coordinación operativa del equipo, planificación técnica,
+              definición de prioridades y estimación de sprints bajo
+              metodologías **Agile (Scrum/Kanban)**.
+            </li>
+            <li>
+              Mentoría de desarrolladores junior y promoción de buenas prácticas
+              de ingeniería y mejora continua.
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">CPR Servicios y Consultoría</span>
+            <span class="job-period">Marzo 2020 - Marzo 2023</span>
+          </div>
+          <div class="job-role">Programador de Software</div>
+
+          <ul>
+            <li>
+              Diseño y desarrollo de APIs REST escalables con **Node.js** y
+              **Express.js** para cotizadores masivos de seguros, soportando
+              alta concurrencia.
+            </li>
+            <li>
+              Desarrollo de SPAs complejas con **Angular** y DevExtreme para
+              visualización de datos en tiempo real.
+            </li>
+            <li>
+              Administración y optimización de bases de datos **MySQL** y
+              **Firebase Realtime Database**; integración de servicios **.NET**
+              para el procesamiento de datos.
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">U2 Software</span>
+            <span class="job-period">Abril 2019 - Agosto 2019</span>
+          </div>
+          <div class="job-role">Desarrollador Web Fullstack</div>
+
+          <ul>
+            <li>
+              Desarrollo fullstack con PHP/Laravel para plataformas e-commerce
+              (TuLlanta y LaRueda).
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">OpenTecnología</span>
+            <span class="job-period">Febrero 2018 - Abril 2019</span>
+          </div>
+          <div class="job-role">Ingeniero de Desarrollo</div>
+
+          <ul>
+            <li>
+              Migración de PHP Vanilla a Laravel y desarrollo del módulo de
+              Facturación Electrónica con Angular.
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">LinkTIC</span>
+            <span class="job-period">Julio 2017 - Febrero 2018</span>
+          </div>
+          <div class="job-role">Desarrollador Fullstack</div>
+
+          <ul>
+            <li>
+              Desarrollo de sitios web SEO responsivos, APIs REST con CakePHP y
+              gestión de MySQL.
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">AnswerING Technologies</span>
+            <span class="job-period">Septiembre 2016 - Diciembre 2016</span>
+          </div>
+          <div class="job-role">Desarrollador de Software</div>
+
+          <ul>
+            <li>
+              Desarrollo de aplicaciones web con PHP, MySQL, JavaScript y
+              consumo de APIs.
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">Yonohagofila / Soluciones C2</span>
+            <span class="job-period">Abril 2014 - Enero 2016</span>
+          </div>
+          <div class="job-role">Desarrollador Junior</div>
+
+          <ul>
+            <li>
+              Aplicativos móviles híbridos con **Ionic/Cordova**, mantenimiento
+              PHP con Symfony2 y MySQL.
+            </li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-company">Stefanini Colombia</span>
+            <span class="job-period">Abril 2013 - Abril 2014</span>
+          </div>
+          <div class="job-role">Programador Junior</div>
+
+          <ul>
+            <li>Maquetación web responsiva y mantenimiento PHP con Oracle.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section">
+        <div class="section-title">Proyectos</div>
+        <div class="project">
+          <div class="project-title">
+            <a href="https://github.com/joseluisaroca">Tienda Online</a
+            ><span class="project-badge">Personal</span>
+          </div>
+          <div class="project-desc">
+            Proyecto e-commerce full-stack propio: backend NestJS con JWT y
+            PostgreSQL, frontend Next.js 16 con MUI y Tailwind.
+          </div>
+          <div class="project-tech">
+            NestJS 11, TypeORM, PostgreSQL, JWT, Next.js 16, MUI, Tailwind
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section">
+        <div class="section-title">Formación</div>
+        <div class="edu-item">
+          <div class="edu-header">
+            <div class="edu-title">
+              Tecnología en Gestión de Sistemas de Información
+              <span class="edu-org">Fundación San José</span>
+            </div>
+            <div class="edu-year">Grado proyectado: 2026</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-header">
+            <div class="edu-title">
+              Estudios en Ingeniería de Sistemas
+              <span class="edu-org"
+                >Universidad Nacional Abierta y a Distancia (UNAD)</span
+              >
+            </div>
+            <div class="edu-year">2011 - 2015</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section">
+        <div class="section-title">Certificaciones</div>
+        <div class="cert-table">
+          <div class="cert-item">
+            <span class="cert-title"
+              >Arquitectura de APIs y Google Cloud Apigee</span
+            >
+            <span class="cert-org"></span>
+            <span class="cert-year">En curso</span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-title"
+              >Estrategias de despliegue y DevOps para entornos Node.js</span
+            >
+            <span class="cert-org"></span>
+            <span class="cert-year">En curso</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="section">
+        <div class="section-title">Habilidades</div>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <span class="skill-category">Lenguajes: </span>JavaScript (ES6+),
+            TypeScript, PHP, SQL, HTML5, CSS3
+          </div>
+          <div class="skill-item">
+            <span class="skill-category">Backend: </span>NestJS, Node.js
+            (Express.js), Laravel, .NET, Microservicios, API REST
+          </div>
+          <div class="skill-item">
+            <span class="skill-category">Frontend: </span>Next.js, React,
+            Angular, GraphQL, Jest, Storybook, Tailwind CSS
+          </div>
+          <div class="skill-item">
+            <span class="skill-category">Bases de Datos: </span>PostgreSQL,
+            MySQL, SQL Server, Firebase, Oracle
+          </div>
+          <div class="skill-item">
+            <span class="skill-category">DevOps y Herramientas: </span>Git,
+            Docker, CI/CD, Jira, Linux, Vercel, Turborepo
+          </div>
+        </div>
+      </div>
+
+      <!-- END -->
     </div>
-  </div>
-
-  <!-- PROFESSIONAL SUMMARY -->
-  <div class="section">
-    <div class="section-title">Perfil profesional</div>
-    <div class="summary-text">Desarrollador Fullstack con más de 10 años construyendo APIs escalables y aplicaciones web de alto rendimiento. Especialista en **NestJS**, **Express.js** y **React (Next.js)**, con logros en integración de sistemas legados (AS400), cobertura de pruebas superior al 80% y liderazgo técnico como Subdirector de Desarrollo. Experiencia en equipos remotos cross-border y stack moderno con Docker, CI/CD, TypeScript y Tailwind CSS.</div>
-  </div>
-
-  <!-- CORE COMPETENCIES -->
-  <div class="section">
-    <div class="section-title">Competencias clave</div>
-    <div class="competencies-grid">
-      <span class="competency-tag">NestJS / Express.js API Architecture</span>
-      <span class="competency-tag">TypeScript End-to-End</span>
-      <span class="competency-tag">Next.js SSR/ISR</span>
-      <span class="competency-tag">Legacy Integration (AS400, .NET)</span>
-      <span class="competency-tag">PostgreSQL / MySQL / Firebase</span>
-      <span class="competency-tag">Docker + CI/CD</span>
-      <span class="competency-tag">Tailwind CSS + Design Systems</span>
-      <span class="competency-tag">Scrum / Kanban Leadership</span>
-    </div>
-  </div>
-
-  <!-- WORK EXPERIENCE -->
-  <div class="section">
-    <div class="section-title">Experiencia laboral</div>
-    <div class="job">
-  <div class="job-header">
-    <span class="job-company">Factor IT</span>
-    <span class="job-period">Junio 2026 - Septiembre 2026</span>
-  </div>
-  <div class="job-role">Programador Full Stack</div>
-  <div class="job-location">Bogotá, Colombia</div>
-  <ul>
-    <li>Desarrollo y evolución de una plataforma corporativa con **React** y **Next.js**, incorporando módulos que mejoran la funcionalidad y la experiencia de usuario.</li>
-    <li>Desarrollo de APIs REST con **Node.js** y **NestJS** para integrar servicios, bases de datos **AS400** y APIs externas.</li>
-    <li>Contribución a la centralización de información crítica manteniendo estándares de rendimiento, escalabilidad y seguridad.</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">Soho (Chile, Remoto)</span>
-    <span class="job-period">Enero 2025 - Junio 2026</span>
-  </div>
-  <div class="job-role">Fullstack Developer Semi Senior</div>
-  <div class="job-location">Chile - Remoto</div>
-  <ul>
-    <li>Desarrollo de portales corporativos de alto tráfico con **Next.js**, optimizando el rendimiento mediante **SSR/ISR** y arquitectura de módulos reutilizables.</li>
-    <li>Diseño y construcción de APIs con **NestJS** para orquestación de servicios, con integración exitosa a sistemas legados **AS400**, proveedores externos y **PostgreSQL**.</li>
-    <li>Cobertura de pruebas unitarias e integración con **Jest superior al 80%**, reduciendo incidencias en producción.</li>
-    <li>Colaboración con diseño (Figma, **Storybook**) y maquetación responsiva con **Tailwind CSS**; estándares de seguridad y escalabilidad en Node.js.</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">CPR Servicios y Consultoría</span>
-    <span class="job-period">Abril 2023 - Enero 2025</span>
-  </div>
-  <div class="job-role">Subdirector de Desarrollo</div>
-  
-  <ul>
-    <li>Coordinación operativa del equipo, planificación técnica, definición de prioridades y estimación de sprints bajo metodologías **Agile (Scrum/Kanban)**.</li>
-    <li>Mentoría de desarrolladores junior y promoción de buenas prácticas de ingeniería y mejora continua.</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">CPR Servicios y Consultoría</span>
-    <span class="job-period">Marzo 2020 - Marzo 2023</span>
-  </div>
-  <div class="job-role">Programador de Software</div>
-  
-  <ul>
-    <li>Diseño y desarrollo de APIs REST escalables con **Node.js** y **Express.js** para cotizadores masivos de seguros, soportando alta concurrencia.</li>
-    <li>Desarrollo de SPAs complejas con **Angular** y DevExtreme para visualización de datos en tiempo real.</li>
-    <li>Administración y optimización de bases de datos **MySQL** y **Firebase Realtime Database**; integración de servicios **.NET** para el procesamiento de datos.</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">U2 Software</span>
-    <span class="job-period">Abril 2019 - Agosto 2019</span>
-  </div>
-  <div class="job-role">Desarrollador Web Fullstack</div>
-  
-  <ul>
-    <li>Desarrollo fullstack con PHP/Laravel para plataformas e-commerce (TuLlanta y LaRueda).</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">OpenTecnología</span>
-    <span class="job-period">Febrero 2018 - Abril 2019</span>
-  </div>
-  <div class="job-role">Ingeniero de Desarrollo</div>
-  
-  <ul>
-    <li>Migración de PHP Vanilla a Laravel y desarrollo del módulo de Facturación Electrónica con Angular.</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">LinkTIC</span>
-    <span class="job-period">Julio 2017 - Febrero 2018</span>
-  </div>
-  <div class="job-role">Desarrollador Fullstack</div>
-  
-  <ul>
-    <li>Desarrollo de sitios web SEO responsivos, APIs REST con CakePHP y gestión de MySQL.</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">AnswerING Technologies</span>
-    <span class="job-period">Septiembre 2016 - Diciembre 2016</span>
-  </div>
-  <div class="job-role">Desarrollador de Software</div>
-  
-  <ul>
-    <li>Desarrollo de aplicaciones web con PHP, MySQL, JavaScript y consumo de APIs.</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">Yonohagofila / Soluciones C2</span>
-    <span class="job-period">Abril 2014 - Enero 2016</span>
-  </div>
-  <div class="job-role">Desarrollador Junior</div>
-  
-  <ul>
-    <li>Aplicativos móviles híbridos con **Ionic/Cordova**, mantenimiento PHP con Symfony2 y MySQL.</li>
-  </ul>
-</div>
-  <div class="job">
-  <div class="job-header">
-    <span class="job-company">Stefanini Colombia</span>
-    <span class="job-period">Abril 2013 - Abril 2014</span>
-  </div>
-  <div class="job-role">Programador Junior</div>
-  
-  <ul>
-    <li>Maquetación web responsiva y mantenimiento PHP con Oracle.</li>
-  </ul>
-</div>
-  </div>
-
-  <!-- PROJECTS -->
-  <div class="section">
-    <div class="section-title">Proyectos</div>
-    <div class="project">
-  <div class="project-title"><a href="https://github.com/joseluisaroca">Tienda Online</a><span class="project-badge">Personal</span></div>
-  <div class="project-desc">Proyecto e-commerce full-stack propio: backend NestJS con JWT y PostgreSQL, frontend Next.js 16 con MUI y Tailwind.</div>
-  <div class="project-tech">NestJS 11, TypeORM, PostgreSQL, JWT, Next.js 16, MUI, Tailwind</div>
-</div>
-  </div>
-
-  <!-- EDUCATION -->
-  <div class="section">
-    <div class="section-title">Formación</div>
-    <div class="edu-item">
-  <div class="edu-header">
-    <div class="edu-title">Tecnología en Gestión de Sistemas de Información <span class="edu-org">Fundación San José</span></div>
-    <div class="edu-year">Grado proyectado: 2026</div>
-  </div>
-  
-  
-</div>
-  <div class="edu-item">
-  <div class="edu-header">
-    <div class="edu-title">Estudios en Ingeniería de Sistemas <span class="edu-org">Universidad Nacional Abierta y a Distancia (UNAD)</span></div>
-    <div class="edu-year">2011 - 2015</div>
-  </div>
-  
-  
-</div>
-  </div>
-
-  <!-- CERTIFICATIONS -->
-  <div class="section">
-    <div class="section-title">Certificaciones</div>
-    <div class="cert-table"><div class="cert-item">
-  <span class="cert-title">Arquitectura de APIs y Google Cloud Apigee</span>
-  <span class="cert-org"></span>
-  <span class="cert-year">En curso</span>
-</div>
-    <div class="cert-item">
-  <span class="cert-title">Estrategias de despliegue y DevOps para entornos Node.js</span>
-  <span class="cert-org"></span>
-  <span class="cert-year">En curso</span>
-</div></div>
-  </div>
-
-  <!-- SKILLS -->
-  <div class="section">
-    <div class="section-title">Habilidades</div>
-    <div class="skills-grid">
-<div class="skill-item"><span class="skill-category">Lenguajes: </span>JavaScript (ES6+), TypeScript, PHP, SQL, HTML5, CSS3</div>
-<div class="skill-item"><span class="skill-category">Backend: </span>NestJS, Node.js (Express.js), Laravel, .NET, Microservicios, API REST</div>
-<div class="skill-item"><span class="skill-category">Frontend: </span>Next.js, React, Angular, GraphQL, Jest, Storybook, Tailwind CSS</div>
-<div class="skill-item"><span class="skill-category">Bases de Datos: </span>PostgreSQL, MySQL, SQL Server, Firebase, Oracle</div>
-<div class="skill-item"><span class="skill-category">DevOps y Herramientas: </span>Git, Docker, CI/CD, Jira, Linux, Vercel, Turborepo</div>
-  </div>
-  </div>
-
-  <!-- END -->
-
-</div>
-</body>
+  </body>
 </html>

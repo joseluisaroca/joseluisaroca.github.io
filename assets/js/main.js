@@ -22,8 +22,8 @@
     document.getElementById('pdf-download').addEventListener('click', () => {
         const lang = (document.documentElement.lang || 'es').toLowerCase();
         const file = lang.startsWith('en')
-            ? 'cv-jose-luis-aroca-2026-en.pdf'
-            : 'cv-jose-luis-aroca-2026-es.pdf';
+            ? 'cv-jose-luis-aroca-en-2026.pdf'
+            : 'cv-jose-luis-aroca-es-2026.pdf';
         window.open('assets/docs/' + file, '_blank');
     });
 
